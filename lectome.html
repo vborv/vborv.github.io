@@ -1,0 +1,157 @@
+---
+layout: default
+title: Lectome
+description: Una app de lectura que funciona en español de principio a fin.
+permalink: /lectome/
+---
+{%- assign entradas = site.diario | where: "proyecto", "Lectome" | sort: "date" | reverse -%}
+
+<section class="proyecto-hero contenedor">
+  <div class="hero-texto aparece">
+    <div class="etiquetas">
+      <span class="etiqueta etiqueta-estado">En desarrollo · v0.2.2</span>
+      <span class="etiqueta">Android · iOS preparado</span>
+      <span class="etiqueta">Proyecto personal</span>
+    </div>
+    <h1>Lectome</h1>
+    <p class="subtitulo">Una app de lectura que funciona en español de principio a fin</p>
+    <p>No a medias como la mayoría, y con funciones propias que van llegando versión a versión. Por ahora es para mí y alguna amiga: la hago a mi manera y la uso a diario con mis más de 600 libros.</p>
+    <div class="botones">
+      <a class="boton" href="#datos">El trabajo con los datos</a>
+      <a class="boton-borde" href="#aprendi">Qué aprendí</a>
+    </div>
+  </div>
+  <div class="moviles">
+    <img class="movil" src="{{ '/assets/img/lectome_inicio.jpg' | relative_url }}" alt="Pantalla Inicio de Lectome" width="1000" height="2058">
+    <img class="movil" src="{{ '/assets/img/lectome_ficha.jpg' | relative_url }}" alt="Ficha de un libro en Lectome" width="1000" height="2058">
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Qué hace</h2>
+  {% include subrayado.html %}
+  <div class="rejilla">
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"></path><path d="M18 17H6a2 2 0 0 0-2 2"></path></svg></span>
+      <h3>Tu biblioteca</h3>
+      <p>Estados de lectura, «Lo próximo», relecturas, ediciones, abandonados y búsqueda con filtros.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></span>
+      <h3>Buscar y escanear</h3>
+      <p>Seis fuentes de catálogo a la vez y escáner de ISBN con la cámara para añadir libros en segundos.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg></span>
+      <h3>Progreso y plan</h3>
+      <p>Páginas o porcentaje, un plan de páginas al día y la fecha en la que terminarás.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>
+      <h3>Estadísticas</h3>
+      <p>Libros y páginas por mes, géneros, moods y ritmo de lo que lees.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"></path></svg></span>
+      <h3>Puntuación con cuartos</h3>
+      <p>Notas como 3,75 y libros abandonados sin culpa: leer no es una competición.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1 0 8"></path><path d="M12 12v8M9 17l3 3 3-3"></path></svg></span>
+      <h3>Tus datos a salvo</h3>
+      <p>Copias automáticas en Google Drive, importar desde StoryGraph y exportar cuando quieras.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Pantallas</h2>
+  {% include subrayado.html %}
+  <div class="galeria">
+    <figure><img class="movil" src="{{ '/assets/img/lectome_inicio.jpg' | relative_url }}" alt="Pantalla Inicio de Lectome" width="1000" height="2058" loading="lazy"><figcaption>Inicio</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/lectome_biblioteca.jpg' | relative_url }}" alt="Pantalla Biblioteca de Lectome" width="1000" height="2058" loading="lazy"><figcaption>Biblioteca</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/lectome_generos.jpg' | relative_url }}" alt="Pantalla Géneros de Lectome" width="1000" height="2058" loading="lazy"><figcaption>Géneros</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/lectome_ficha.jpg' | relative_url }}" alt="Ficha de un libro en Lectome" width="1000" height="2058" loading="lazy"><figcaption>Ficha de un libro</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/lectome_estad_anio.jpg' | relative_url }}" alt="Estadísticas del año en Lectome" width="1000" height="2058" loading="lazy"><figcaption>Estadísticas del año</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/lectome_estad_moods.jpg' | relative_url }}" alt="Estadísticas de moods y ritmo en Lectome" width="1000" height="2058" loading="lazy"><figcaption>Moods y ritmo</figcaption></figure>
+  </div>
+</section>
+
+<section id="datos" class="seccion contenedor">
+  <h2>El trabajo con los datos</h2>
+  {% include subrayado.html %}
+  <p class="entradilla">Una app de lectura vale lo que valen sus datos. Es la parte más minuciosa del proyecto y la que más me enseña sobre atención al detalle y tratamiento de datos.</p>
+  <div class="rejilla rejilla-2">
+    <div class="tarjeta">
+      <h3>Una guía de catalogación propia</h3>
+      <p>La adapté al español a partir de mi experiencia como librarian en StoryGraph: qué va en cada campo y cómo decidir entre datos que no coinciden.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Revisión libro a libro</h3>
+      <p>Repaso los más de 600 libros que importé. Cada ficha se marca como sin revisar, pendiente o revisada, y guarda de qué fuente sale cada dato.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Un catálogo compartido</h3>
+      <p>Las fichas revisadas suben a mi servidor (Cloudflare Workers y D1), que también guarda en caché lo que consulta, para que la app busque primero en datos ya cuidados.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Medir antes de cambiar</h3>
+      <p>Antes de tocar el buscador preparamos un banco de libros de referencia para comprobar que cada cambio mejoraba los resultados sin romper otros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Cómo la he hecho</h2>
+  {% include subrayado.html %}
+  <div class="rejilla">
+    <div class="tarjeta tarjeta-grande">
+      <span class="etiqueta etiqueta-estado">Diseño</span>
+      <h3>Todo decidido antes de programar</h3>
+      <p>Sistema visual con temas, wireframes de todas las pantallas, estados vacíos y de error, y mis propias ilustraciones hechas en Procreate. He revisado con lupa la UX y la UI de cada pantalla, primero en el diseño y después en el móvil.</p>
+    </div>
+    <div class="tarjeta tarjeta-grande">
+      <span class="etiqueta">Desarrollo</span>
+      <h3>Dos agentes de IA y yo al mando</h3>
+      <p>Claude hace las partes complejas, Codex las sencillas y Claude revisa lo de Codex. Yo decido cada cambio, y he aprendido cómo se estructura el proyecto para que sea fácil de usar y cada función tenga sentido.</p>
+    </div>
+    <div class="tarjeta tarjeta-grande">
+      <span class="etiqueta">Criterio</span>
+      <h3>Menos, pero que funcione</h3>
+      <p>No añado funciones por añadir: más no es mejor. Lo que hay tiene que funcionar bien, y por eso cada versión pasa por regresión y por una revisión conjunta, de principio a fin del proyecto.</p>
+    </div>
+  </div>
+  <div class="etiquetas tecnologias">
+    <span class="etiqueta">Kotlin Multiplatform</span><span class="etiqueta">Compose Multiplatform</span><span class="etiqueta">Room</span><span class="etiqueta">Ktor</span><span class="etiqueta">WorkManager</span><span class="etiqueta">CameraX + ML Kit</span><span class="etiqueta">Cloudflare Workers</span><span class="etiqueta">D1</span><span class="etiqueta">TypeScript</span>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>El testing</h2>
+  {% include subrayado.html %}
+  <p class="entradilla">Cada arreglo llega con su prueba, y cada versión pasa por una hoja de pruebas en el móvil antes de cerrarse.</p>
+  <div class="rejilla rejilla-cifras">
+    <div class="tarjeta"><div class="cifra">900</div><div class="cifra-titulo">pruebas automáticas en la app</div><p>Repositorio, lógica, pantallas y recorridos completos del buscador.</p></div>
+    <div class="tarjeta"><div class="cifra">77</div><div class="cifra-titulo">pruebas del servidor</div><p>Autorización, cuotas, fichas y limpieza de la caché.</p></div>
+    <div class="tarjeta"><div class="cifra">4</div><div class="cifra-titulo">versiones cerradas</div><p>De la v0.1 a la v0.2.2, cada una con su plan de pruebas en el móvil.</p></div>
+  </div>
+</section>
+
+<section id="aprendi" class="seccion contenedor">
+  <h2>Lo que aprendí</h2>
+  {% include subrayado.html %}
+  <div class="linea-tiempo">
+    {%- for e in entradas %}
+    {% include entrada.html entrada=e sin_proyecto=true %}
+    {%- endfor %}
+  </div>
+  <p style="margin-top: 24px"><a class="boton-borde" href="{{ '/diario/' | relative_url }}">Ver todo el diario</a></p>
+</section>
+
+<section class="contenedor">
+  <div class="cierre">
+    <h2>Sigue creciendo</h2>
+    <p>Lectome no se descarga: es una app personal. Si te interesa cómo está hecha, pregúntame y te la enseño.</p>
+    <a class="boton" href="{{ '/' | relative_url }}#contacto">Escríbeme</a>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+# Lo que Jekyll genera al construir la web en local
+_site/
+.jekyll-cache/
+.sass-cache/
+
+# Dependencias de Node (para los tests con Playwright)
+node_modules/
+test-results/
+playwright-report/

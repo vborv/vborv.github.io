@@ -1,0 +1,21 @@
+---
+layout: default
+title: Diario de aprendizaje
+permalink: /diario/
+---
+{%- comment -%}
+  Todas las entradas de _diario, de la más reciente a la más antigua.
+  Para añadir una, crea un archivo nuevo en _diario/ copiando uno que ya exista.
+{%- endcomment -%}
+{%- assign entradas = site.diario | sort: "date" | reverse -%}
+
+<div class="contenedor pagina-estrecha">
+  <h1>Diario de aprendizaje</h1>
+  {% include subrayado.html %}
+  <p class="entradilla">Lo que pruebo, lo que se rompe y lo que me llevo de cada proyecto. Lo más reciente, arriba.</p>
+  <div class="linea-tiempo">
+    {%- for e in entradas %}
+    {% include entrada.html entrada=e %}
+    {%- endfor %}
+  </div>
+</div>

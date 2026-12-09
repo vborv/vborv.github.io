@@ -1,0 +1,17 @@
+{%- comment -%}
+  Una entrada del diario en la línea de tiempo.
+  Uso: {% include entrada.html entrada=e %}
+  Con sin_proyecto=true no enseña la etiqueta del proyecto (en la página de cada proyecto sobra).
+{%- endcomment -%}
+{%- assign e = include.entrada -%}
+{%- assign clase = e.proyecto | downcase -%}
+<article class="entrada entrada-{{ clase }}">
+  <div class="entrada-meta">
+    <time datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include fecha.html fecha=e.date %}</time>
+    {%- unless include.sin_proyecto %}
+    <span class="etiqueta etiqueta-{{ clase }}">{{ e.proyecto }}</span>
+    {%- endunless %}
+  </div>
+  <h3>{{ e.titulo }}</h3>
+  {{ e.content | markdownify }}
+</article>

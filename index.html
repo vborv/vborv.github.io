@@ -1,0 +1,129 @@
+---
+layout: default
+---
+{%- assign entradas = site.diario | sort: "date" | reverse -%}
+
+<section class="hero contenedor">
+  <div class="hero-texto aparece">
+    <p class="saludo">¡hola! soy</p>
+    <h1>Vanessa</h1>
+    <p class="subtitulo">Aprendo haciendo, proyecto a proyecto</p>
+    <p>Trabajo en QA Automation y aprendo construyendo proyectos propios de principio a fin. Aquí guardo cada uno y lo que me enseña: lo que funciona, lo que falla y por qué.</p>
+    <div class="botones">
+      <a class="boton" href="#proyectos">Ver proyectos</a>
+      <a class="boton-borde" href="{{ '/diario/' | relative_url }}">Diario de aprendizaje</a>
+    </div>
+  </div>
+  <div class="hero-dibujo">
+    {% include estrella.html clase="parpadea estrella-1" tam=34 %}
+    {% include estrella.html clase="parpadea-lento estrella-2" tam=22 %}
+    <!-- Aquí irá tu dibujo: <img src="{{ '/assets/img/dibujo-portada.png' | relative_url }}" alt="…"> -->
+    <div class="dibujo flota"></div>
+  </div>
+</section>
+
+<section class="contenedor" aria-label="Ahora mismo">
+  <div class="ahora">
+    <span class="punto-vivo" aria-hidden="true"></span>
+    <strong>Ahora mismo</strong>
+    <span class="ahora-texto">{{ site.data.ahora.texto }}</span>
+    <time datetime="{{ site.data.ahora.fecha | date: '%Y-%m-%d' }}">{% include fecha.html fecha=site.data.ahora.fecha %}</time>
+  </div>
+</section>
+
+<section id="proyectos" class="seccion contenedor">
+  <h2>Proyectos</h2>
+  {% include subrayado.html %}
+  <div class="proyectos">
+
+    <article class="tarjeta-proyecto">
+      <div class="escaparate">
+        <img src="{{ '/assets/img/mossu_mi_dia.jpg' | relative_url }}" alt="Pantalla Mi día de Mossu" width="1000" height="2058">
+        <img src="{{ '/assets/img/mossu_historial.jpg' | relative_url }}" alt="Pantalla Historial de Mossu" width="1000" height="2058">
+      </div>
+      <div class="tarjeta-proyecto-texto">
+        <div class="etiquetas">
+          <span class="etiqueta etiqueta-estado">En desarrollo</span>
+          <span class="etiqueta">App Android</span>
+          <span class="etiqueta">Kotlin</span>
+          <span class="etiqueta">Jetpack Compose</span>
+          <span class="etiqueta">Room</span>
+          <span class="etiqueta">DataStore</span>
+          <span class="etiqueta">Tests unitarios y de UI</span>
+        </div>
+        <h3>Mossu</h3>
+        <p>Pensada por y para personas autistas: una batería de energía personal para ver cuánta te queda en el día y repartirla mejor.</p>
+        <div class="botones">
+          <a class="boton" href="https://github.com/vborv/mossu-app/releases/latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+            Descargar APK
+          </a>
+          <a class="boton-borde discreto" href="{{ '/mossu/' | relative_url }}">Ver proyecto</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-proyecto">
+      <div class="escaparate">
+        <img src="{{ '/assets/img/lectome_inicio.jpg' | relative_url }}" alt="Pantalla Inicio de Lectome" width="1000" height="2058">
+        <img src="{{ '/assets/img/lectome_biblioteca.jpg' | relative_url }}" alt="Pantalla Biblioteca de Lectome" width="1000" height="2058">
+      </div>
+      <div class="tarjeta-proyecto-texto">
+        <div class="etiquetas">
+          <span class="etiqueta etiqueta-estado">En desarrollo</span>
+          <span class="etiqueta">Kotlin Multiplatform</span>
+          <span class="etiqueta">Compose Multiplatform</span>
+          <span class="etiqueta">Room</span>
+          <span class="etiqueta">Cloudflare Workers</span>
+          <span class="etiqueta">Más de 950 pruebas automáticas</span>
+        </div>
+        <h3>Lectome</h3>
+        <p>Una app de lectura que funciona en español de principio a fin, no a medias como la mayoría, con funciones propias que van llegando versión a versión.</p>
+        <div class="botones">
+          <a class="boton-borde discreto" href="{{ '/lectome/' | relative_url }}">Ver proyecto</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="diario" class="seccion contenedor">
+  <h2>Diario de aprendizaje</h2>
+  {% include subrayado.html %}
+  <p class="entradilla">Lo que pruebo, lo que se rompe y lo que me llevo.</p>
+  <div class="linea-tiempo">
+    {%- for e in entradas limit: 3 %}
+    {% include entrada.html entrada=e %}
+    {%- endfor %}
+  </div>
+  <p style="margin-top: 24px">
+    <a class="boton-borde" href="{{ '/diario/' | relative_url }}">Ver todo el diario
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </a>
+  </p>
+</section>
+
+<section id="sobre-mi" class="seccion contenedor sobre-mi">
+  <!-- Aquí irá tu dibujo: <img src="…" alt="…"> dentro del div -->
+  <div class="dibujo"></div>
+  <div class="sobre-mi-texto">
+    <h2>Sobre mí</h2>
+    <p>Vengo del arte y ahora trabajo en tecnología. Mi día a día es sobre todo testing como QA Automation, aunque también programo.</p>
+    <p>En mis proyectos personales hago un poco de todo: diseño las pantallas, reviso el código que escribo con agentes de IA como Claude y Codex, que me hacen de tutores mientras aprendo cómo funciona la IA por dentro, y pruebo a fondo cada versión antes de sacarla.</p>
+    <p>Tengo triple excepcionalidad (autismo, TDAH y altas capacidades), con diagnóstico tardío. Por eso cuido mucho la accesibilidad en todo lo que hago, y Mossu nace de ahí: es mi forma de aportar a la comunidad neurodivergente.</p>
+    <div class="habilidades">
+      <span>QA y testing</span><span>Kotlin</span><span>Python</span><span>JavaScript</span><span>Desarrollo web</span><span>UX/UI</span><span>Accesibilidad</span><span>Desarrollo con agentes de IA</span><span>Ilustración</span>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="seccion contenedor contacto">
+  {% include estrella.html clase="parpadea" tam=28 %}
+  <h2>¿Hablamos?</h2>
+  <p>Si quieres saber en qué ando o comentar algo, escríbeme.</p>
+  <div class="botones">
+    <a class="boton" href="https://github.com/vborv">GitHub</a>
+    <a class="boton-borde" href="mailto:utsirislabs@gmail.com">Correo</a>
+  </div>
+</section>

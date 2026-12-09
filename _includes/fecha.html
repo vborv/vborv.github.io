@@ -1,0 +1,8 @@
+{%- comment -%}
+  Escribe una fecha en español corto: «9 dic 2026».
+  Uso: {% include fecha.html fecha=pagina.date %}
+  Jekyll da los meses en inglés, así que los traducimos con una lista propia.
+{%- endcomment -%}
+{%- assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," -%}
+{%- assign numero_mes = include.fecha | date: "%-m" | minus: 1 -%}
+{{- include.fecha | date: "%-d" }} {{ meses[numero_mes] }} {{ include.fecha | date: "%Y" -}}

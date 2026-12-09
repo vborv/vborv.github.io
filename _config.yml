@@ -1,0 +1,22 @@
+# Ajustes generales de la web. Jekyll lee este archivo antes que ningún otro.
+title: Vanessa · vborv
+description: Aprendo haciendo, proyecto a proyecto. Mis proyectos y lo que aprendo con cada uno.
+lang: es
+url: https://vborv.github.io
+baseurl: ""
+
+# El diario es una "colección": un archivo por entrada en la carpeta _diario.
+# output: false porque las entradas no tienen página propia;
+# se muestran dentro de la portada, del diario y de cada proyecto.
+collections:
+  diario:
+    output: false
+
+# Archivos del repositorio que no forman parte de la web.
+exclude:
+  - README.md
+  - tests
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - node_modules

@@ -1,0 +1,132 @@
+---
+layout: default
+title: Mossu
+description: Una batería de energía personal, pensada por y para personas autistas.
+permalink: /mossu/
+---
+{%- assign entradas = site.diario | where: "proyecto", "Mossu" | sort: "date" | reverse -%}
+
+<section class="proyecto-hero contenedor">
+  <div class="hero-texto aparece">
+    <div class="etiquetas">
+      <span class="etiqueta etiqueta-estado">En desarrollo · v0.2.1</span>
+      <span class="etiqueta">App Android</span>
+    </div>
+    <h1>Mossu</h1>
+    <p class="subtitulo">Una batería de energía personal, pensada por y para personas autistas</p>
+    <p>Para ver cuánta energía te queda en el día, entender qué te la quita y qué te la devuelve, y tener un plan para cuando no queda nada. Sin números ni porcentajes.</p>
+    <div class="botones">
+      <a class="boton" href="https://github.com/vborv/mossu-app/releases/latest">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+        Descargar APK
+      </a>
+      <a class="boton-borde" href="https://github.com/vborv/mossu-app">Ver en GitHub</a>
+    </div>
+  </div>
+  <div class="moviles">
+    <img class="movil" src="{{ '/assets/img/mossu_mi_dia.jpg' | relative_url }}" alt="Pantalla Mi día de Mossu" width="1000" height="2058">
+    <img class="movil" src="{{ '/assets/img/mossu_registro.jpg' | relative_url }}" alt="Pantalla de registro de Mossu con sucesos" width="921" height="1820">
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Qué hace</h2>
+  {% include subrayado.html %}
+  <div class="rejilla">
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="17" height="10" rx="2"></rect><path d="M22 11v2M6 10v4"></path></svg></span>
+      <h3>Tu batería, sin números</h3>
+      <p>Registras cómo está tu energía moviendo una batería dibujada, sin porcentajes que juzguen.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path></svg></span>
+      <h3>Sucesos</h3>
+      <p>Las cosas que te quitan o te dan energía, con su impacto. La batería se mueve sola como propuesta y tú decides.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></span>
+      <h3>Historial</h3>
+      <p>Todos tus días con sus registros, para ver patrones con calma.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 1 8-1.2 4.5-5 8.8-9 10z"></path><path d="M2 21c0-3 1.9-5.4 5.1-6"></path></svg></span>
+      <h3>Plan para la reserva</h3>
+      <p>Lo que tú decides hacer cuando ya no queda energía, a mano cuando lo necesitas.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v.01M11 12h1v5h1"></path></svg></span>
+      <h3>Accesible</h3>
+      <p>Revisada con TalkBack, contraste WCAG 2.1 AA, simulación de daltonismo y sin depender del color.</p>
+    </div>
+    <div class="tarjeta">
+      <span class="icono"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+      <h3>Privada</h3>
+      <p>Todo se guarda en tu móvil: sin cuentas, sin internet y sin permisos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Pantallas</h2>
+  {% include subrayado.html %}
+  <div class="galeria">
+    <figure><img class="movil" src="{{ '/assets/img/mossu_mi_dia.jpg' | relative_url }}" alt="Pantalla Mi día de Mossu" width="1000" height="2058" loading="lazy"><figcaption>Mi día</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/mossu_registro.jpg' | relative_url }}" alt="Pantalla de registro con sucesos" width="921" height="1820" loading="lazy"><figcaption>Registro con sucesos</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/mossu_sucesos.jpg' | relative_url }}" alt="Pantalla para elegir sucesos" width="1000" height="2058" loading="lazy"><figcaption>Elegir sucesos</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/mossu_historial.jpg' | relative_url }}" alt="Pantalla Historial de Mossu" width="1000" height="2058" loading="lazy"><figcaption>Historial</figcaption></figure>
+    <figure><img class="movil" src="{{ '/assets/img/mossu_mi_espacio.jpg' | relative_url }}" alt="Pantalla Mi espacio de Mossu" width="1000" height="2058" loading="lazy"><figcaption>Mi espacio</figcaption></figure>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Cómo la he hecho</h2>
+  {% include subrayado.html %}
+  <div class="rejilla">
+    <div class="tarjeta tarjeta-grande">
+      <span class="etiqueta etiqueta-estado">v1 · noviembre 2026</span>
+      <h3>Aprender escribiendo el código yo</h3>
+      <p>Fui por fases: producto, diseño, desarrollo y pruebas, con un roadmap y un registro de lo aprendido en cada tarea. El código lo escribí yo, con Claude como tutor que me explicaba cada concepto antes y lo revisaba después.</p>
+    </div>
+    <div class="tarjeta tarjeta-grande">
+      <span class="etiqueta">v2 · sucesos y reserva</span>
+      <h3>Decidir, diseñar y probar</h3>
+      <p>Definí las necesidades, las historias de usuario y los flujos, y diseñé cada pantalla con su accesibilidad. El código lo escribió Claude y yo lo revisé, lo probé en el móvil y decidí cada cambio.</p>
+    </div>
+  </div>
+  <div class="etiquetas tecnologias">
+    <span class="etiqueta">Kotlin</span><span class="etiqueta">Jetpack Compose</span><span class="etiqueta">Material 3</span><span class="etiqueta">Room</span><span class="etiqueta">DataStore</span><span class="etiqueta">Navigation Compose</span><span class="etiqueta">ViewModel</span>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>El testing</h2>
+  {% include subrayado.html %}
+  <p class="entradilla">Es mi terreno, así que cada versión pasa por un plan de pruebas antes de salir: casos funcionales, casos límite, regresión, accesibilidad, privacidad y actualización con datos.</p>
+  <div class="rejilla rejilla-cifras">
+    <div class="tarjeta"><div class="cifra">96</div><div class="cifra-titulo">casos de prueba manual</div><p>66 en la v1 y 30 en la v2, con OK, Falla o Bloqueado.</p></div>
+    <div class="tarjeta"><div class="cifra">29</div><div class="cifra-titulo">pruebas automáticas</div><p>Unitarias, de interfaz y de migración de la base de datos.</p></div>
+    <div class="tarjeta"><div class="cifra">WCAG 2.1 AA</div><div class="cifra-titulo">accesibilidad</div><p>Accessibility Scanner, TalkBack y daltonismo simulado.</p></div>
+  </div>
+</section>
+
+<section class="seccion contenedor">
+  <h2>Lo que aprendí</h2>
+  {% include subrayado.html %}
+  <div class="linea-tiempo">
+    {%- for e in entradas %}
+    {% include entrada.html entrada=e sin_proyecto=true %}
+    {%- endfor %}
+  </div>
+  <p style="margin-top: 24px"><a class="boton-borde" href="{{ '/diario/' | relative_url }}">Ver todo el diario</a></p>
+</section>
+
+<section class="contenedor">
+  <div class="cierre">
+    <h2>¿La pruebas?</h2>
+    <p>Es gratis y funciona en Android 8 o superior. Si me cuentas qué tal te va, me ayudas a mejorarla.</p>
+    <a class="boton" href="https://github.com/vborv/mossu-app/releases/latest">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+      Descargar APK
+    </a>
+  </div>
+</section>
