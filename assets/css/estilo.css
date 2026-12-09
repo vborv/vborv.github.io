@@ -336,9 +336,18 @@ img { max-width: 100%; }
   padding-top: 28px;
 }
 .escaparate img { width: 36%; height: auto; align-self: flex-start; border-radius: 16px; box-shadow: 0 10px 30px var(--sombra); }
-/* Sin girar: una imagen girada se vuelve a dibujar en diagonal y pierde nitidez.
-   El juego lo da el desnivel entre las dos. */
+.escaparate img { width: 40%; }
 .escaparate img:last-child { transform: translateY(24px); }
+
+/* Capturas inclinadas. El giro va hecho en la propia imagen (con fondo transparente),
+   no con CSS: si el navegador gira una imagen, la redibuja en diagonal y se ve borrosa.
+   La sombra es drop-shadow porque sigue la forma de la imagen, esquinas redondeadas incluidas. */
+.inclinada {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 10px 16px var(--sombra));
+}
+.moviles img { width: 100%; height: auto; display: block; }
 .tarjeta-proyecto-texto { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .tarjeta-proyecto h3 { font-size: 28px; font-weight: 700; }
 .tarjeta-proyecto p { font-size: 16px; color: var(--texto-suave); }
@@ -367,7 +376,7 @@ img { max-width: 100%; }
 .proyecto-hero h1 { font-size: clamp(56px, 12vw, 88px); line-height: 1; font-weight: 700; letter-spacing: -2px; }
 .proyecto-hero .subtitulo { font-size: 24px; }
 .moviles { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; gap: 24px; padding: 32px 0; }
-.moviles > * { width: 44%; max-width: 220px; }
+.moviles > * { width: 48%; max-width: 240px; }
 .moviles > :last-child { transform: translateY(40px); }
 
 .icono {
@@ -396,6 +405,18 @@ img { max-width: 100%; }
   mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
 .galeria figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
+/* En pantallas anchas todas las capturas caben a la vez: se reparten el ancho
+   y no hace falta deslizador (ni el difuminado de los bordes). */
+@media (min-width: 900px) {
+  .galeria {
+    overflow-x: visible;
+    margin: 0;
+    padding: 8px 0 24px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .galeria figure { flex: 1 1 0; min-width: 0; }
+}
 .galeria figcaption { font-size: 15px; font-weight: 500; color: var(--texto-suave); text-align: center; }
 
 .tarjeta-grande { padding: 28px; }
