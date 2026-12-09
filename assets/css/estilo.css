@@ -207,10 +207,12 @@ img { max-width: 100%; }
 .tarjeta p { font-size: 16px; color: var(--texto-suave); }
 .tarjeta .etiqueta { align-self: flex-start; font-size: 13px; font-weight: 600; }
 
-/* Rejillas: tantas columnas como quepan, con un ancho mínimo por tarjeta. */
-.rejilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+/* Rejillas: tantas columnas como quepan, con un ancho mínimo por tarjeta.
+   min(100%, 300px): si la pantalla es más estrecha que 300px (móvil con letra o pantalla
+   ampliada), la tarjeta se ajusta al ancho disponible en vez de salirse por la derecha. */
+.rejilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .rejilla-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-.rejilla-cifras { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rejilla-cifras { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 
 /* Línea de tiempo del diario */
 .linea-tiempo {
@@ -334,8 +336,9 @@ img { max-width: 100%; }
   padding-top: 28px;
 }
 .escaparate img { width: 36%; height: auto; align-self: flex-start; border-radius: 16px; box-shadow: 0 10px 30px var(--sombra); }
-.escaparate img:first-child { transform: rotate(-3deg); }
-.escaparate img:last-child { transform: rotate(3deg) translateY(14px); }
+/* Sin girar: una imagen girada se vuelve a dibujar en diagonal y pierde nitidez.
+   El juego lo da el desnivel entre las dos. */
+.escaparate img:last-child { transform: translateY(24px); }
 .tarjeta-proyecto-texto { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .tarjeta-proyecto h3 { font-size: 28px; font-weight: 700; }
 .tarjeta-proyecto p { font-size: 16px; color: var(--texto-suave); }
@@ -365,8 +368,7 @@ img { max-width: 100%; }
 .proyecto-hero .subtitulo { font-size: 24px; }
 .moviles { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; gap: 24px; padding: 32px 0; }
 .moviles > * { width: 44%; max-width: 220px; }
-.moviles > :first-child { transform: rotate(-4deg); }
-.moviles > :last-child { transform: rotate(4deg) translateY(28px); }
+.moviles > :last-child { transform: translateY(40px); }
 
 .icono {
   width: 48px;
@@ -381,8 +383,19 @@ img { max-width: 100%; }
 .icono svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Galería: fila que se desliza de lado si no cabe. */
-.galeria { display: flex; gap: 24px; overflow-x: auto; padding: 8px 4px 24px; margin: 0; }
-.galeria figure { margin: 0; flex: 0 0 200px; display: flex; flex-direction: column; gap: 12px; }
+.galeria {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 8px 24px 24px;
+  margin: 0 -24px;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 24px;
+  /* Los bordes se difuminan para que se note que la fila sigue, en vez de cortarse en seco. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+.galeria figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 12px; }
 .galeria figcaption { font-size: 15px; font-weight: 500; color: var(--texto-suave); text-align: center; }
 
 .tarjeta-grande { padding: 28px; }
