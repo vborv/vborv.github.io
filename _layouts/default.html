@@ -27,7 +27,11 @@
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <div class="mancha mancha-arriba" aria-hidden="true"></div>
+  <!-- Las manchas de fondo van dentro de una capa que recorta lo que sobresale.
+       Sin ella, en el móvil la página se podía deslizar hacia el lado. -->
+  <div class="fondo" aria-hidden="true">
+    <div class="mancha mancha-arriba"></div>
+  </div>
 
   <header class="cabecera contenedor">
     <a class="logo" href="{{ '/' | relative_url }}">vborv{% include estrella.html clase="parpadea" tam=18 %}</a>
@@ -48,10 +52,15 @@
   </main>
 
   <footer class="pie contenedor">
-    <span>Hecha a mano por Vanessa</span>
+    <span>Diseñada y probada por Vanessa · 2026</span>
     <a href="https://github.com/vborv/vborv.github.io">Código de esta web en GitHub</a>
   </footer>
 
+  <button class="subir" type="button" aria-label="Volver arriba">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+  </button>
+
   <script src="{{ '/assets/js/tema.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/subir.js' | relative_url }}"></script>
 </body>
 </html>

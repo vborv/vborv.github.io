@@ -40,7 +40,8 @@
 /* ---------- 2. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* overflow-x en html: nada puede hacer que la página se deslice hacia el lado. */
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   margin: 0;
@@ -84,13 +85,19 @@ img { max-width: 100%; }
 
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 
-/* Manchas de fondo con forma orgánica. */
+/* Manchas de fondo con forma orgánica.
+   .fondo ocupa toda la página y recorta (overflow: hidden) lo que sobresale de la mancha. */
+.fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
 .mancha {
   position: absolute;
-  z-index: -1;
   background: var(--suave);
   opacity: .8;
-  pointer-events: none;
 }
 .mancha-arriba {
   top: -120px;
@@ -404,6 +411,31 @@ img { max-width: 100%; }
 .pagina-estrecha h1 { font-size: clamp(40px, 10vw, 56px); font-weight: 700; margin-top: 24px; }
 .pagina-estrecha .entradilla { margin: 0 0 48px; }
 
+/* Botón de volver arriba: escondido hasta que bajas, entonces aparece abajo a la derecha. */
+.subir {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  box-shadow: 0 8px 24px var(--sombra);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.subir.visible { opacity: 1; visibility: visible; transform: none; }
+.subir svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
 /* ---------- 6. Móvil ---------- */
 @media (max-width: 640px) {
   .cabecera { flex-wrap: wrap; }
@@ -415,6 +447,17 @@ img { max-width: 100%; }
   .sobre-mi { justify-content: center; gap: 24px; }
   .sobre-mi-texto h2 { text-align: center; }
   .seccion > h2 { font-size: 36px; }
+
+  /* Menos aire vertical: en una pantalla pequeña los huecos de escritorio se ven enormes. */
+  .cabecera { padding-top: 20px; padding-bottom: 4px; row-gap: 0; }
+  .hero { padding-top: 16px; gap: 32px; }
+  .proyecto-hero { padding-top: 8px; gap: 16px; }
+  .moviles { padding: 16px 0 40px; }
+  .seccion { padding-top: 40px; padding-bottom: 24px; }
+  .subrayado { margin-bottom: 20px; }
+  .contacto { padding-bottom: 48px; }
+  .cierre { margin-bottom: 48px; }
+  .subir { right: 16px; bottom: 16px; }
 }
 
 /* ---------- 7. Animaciones ---------- */
