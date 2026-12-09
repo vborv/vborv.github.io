@@ -347,7 +347,9 @@ img { max-width: 100%; }
   box-shadow: none !important;
   filter: drop-shadow(0 10px 16px var(--sombra));
 }
-.moviles img { width: 100%; height: auto; display: block; }
+/* height: auto es imprescindible: las <img> llevan width y height en el HTML
+   (para reservar su hueco al cargar), y sin esto el navegador usaría esa altura tal cual. */
+.moviles img { height: auto; display: block; }
 .tarjeta-proyecto-texto { flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .tarjeta-proyecto h3 { font-size: 28px; font-weight: 700; }
 .tarjeta-proyecto p { font-size: 16px; color: var(--texto-suave); }
@@ -375,7 +377,7 @@ img { max-width: 100%; }
 .proyecto-hero .hero-texto { flex: 1 1 460px; gap: 18px; }
 .proyecto-hero h1 { font-size: clamp(56px, 12vw, 88px); line-height: 1; font-weight: 700; letter-spacing: -2px; }
 .proyecto-hero .subtitulo { font-size: 24px; }
-.moviles { flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; gap: 24px; padding: 32px 0; }
+.moviles { flex: 1 1 380px; min-width: 0; display: flex; align-items: flex-start; justify-content: center; gap: 24px; padding: 32px 0; }
 .moviles > * { width: 48%; max-width: 240px; }
 .moviles > :last-child { transform: translateY(40px); }
 
