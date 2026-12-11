@@ -376,6 +376,8 @@ img { max-width: 100%; }
 /* Dibujo de Sobre mí: igual que el de la portada, con la mancha lila detrás.
    Lila y no rosa porque el sillón es rosa y se fundiría con el fondo. */
 .sobre-mi-dibujo { flex: 0 0 300px; max-width: 300px; position: relative; display: flex; justify-content: center; align-items: center; }
+/* La mancha sube y crece un poco para que su borde no corte justo por encima de la cabeza. */
+.sobre-mi-dibujo .mancha-dibujo { top: 42%; width: 96%; }
 .sobre-mi-texto { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .sobre-mi-texto h2 { font-size: 44px; font-weight: 700; }
 .sobre-mi-texto p { line-height: 1.7; color: var(--texto-suave); }
@@ -522,6 +524,8 @@ img { max-width: 100%; }
 .parpadea { animation: parpadeo 3.2s ease-in-out infinite; }
 .parpadea-lento { animation: parpadeo 4.1s ease-in-out infinite .8s; }
 .flota { animation: flotar 6s ease-in-out infinite; }
+/* Más lenta y desfasada, para que los dos dibujos no suban y bajen a la vez. */
+.flota-lenta { animation-duration: 7.5s; animation-delay: -2s; }
 .punto-vivo { animation: latido 2s ease-out infinite; }
 .aparece { animation: aparecer .7s ease-out both; }
 .subrayado path { stroke-dasharray: 200; animation: dibujar 1.1s ease-out both; }
