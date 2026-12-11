@@ -373,7 +373,9 @@ img { max-width: 100%; }
 
 /* Sobre mí */
 .sobre-mi { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-.sobre-mi .dibujo { flex: 0 0 240px; height: 240px; max-width: 240px; border-radius: 50% 50% 46% 54% / 55% 45% 55% 45%; background: var(--rosa-suave); border: 0; }
+/* Dibujo de Sobre mí: igual que el de la portada, con la mancha lila detrás.
+   Lila y no rosa porque el sillón es rosa y se fundiría con el fondo. */
+.sobre-mi-dibujo { flex: 0 0 300px; max-width: 300px; position: relative; display: flex; justify-content: center; align-items: center; }
 .sobre-mi-texto { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .sobre-mi-texto h2 { font-size: 44px; font-weight: 700; }
 .sobre-mi-texto p { line-height: 1.7; color: var(--texto-suave); }
